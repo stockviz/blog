@@ -1,0 +1,37 @@
+{
+  "annualization_factor": 12,
+  "backtest_label": "Saved reconstructed MF SMA20; monthly aggregation; not live execution parity",
+  "benchmark": "NIFTY MIDCAP 150 TR",
+  "coverage_end": "2026-10-23",
+  "coverage_start": "2017-03-14",
+  "drawdown_episode_count": 89,
+  "execution_rule": "Research retains SAME-CLOSE SIGNAL PROXY: NIFTY MIDCAP 150 TR close strictly above trailing 20 observed index-session SMA selects equity; equality selects defensive. Redeem at signal-date NAV, purchase frozen destination at next eligible business-session NAV (T+1); no purchase-day resale. Pending proceeds earn zero; exact transaction NAVs mandatory, missing NAVs defer; marks may use observed prior NAVs, never future NAVs. Final close is unavailable before same-day MF cutoff: explicit cutoff/look-ahead limitation, not verified executable performance. Live model instead uses previous completed close and existing T+2 switch settlement; research is NOT live execution parity.",
+  "metric_count": 18,
+  "model_id": "edf027b4-d140-4397-8194-f7d234f3ff72",
+  "observation_count": 696,
+  "return_frequency": "monthly",
+  "run_id": "tactical-midcap-9dd2877fa6782c2b25900703abe9bf7b5f74d08345276d7e7dfa68301be15f69",
+  "selection_policy": "Equity preferred sources: 114456 Motilal Oswal Nifty Midcap 100 ETF NAV proxy, 2017-03-14 through 2019-09-10; 147622 Motilal Oswal Nifty Midcap 150 Index Fund Direct Growth, 2019-09-11 through 2021-02-22; 148726 Nippon India Nifty Midcap 150 Index Fund Direct Growth from 2021-02-23. Defensive preferred sources: 119110 HDFC Overnight Direct Growth (formerly HDFC CM Call Plan) through 2018-12-18; 145810 Reliance/Nippon India Overnight Direct Growth from 2018-12-19. Preferred-source activation is not instantaneous holding replacement: migrations redeem, wait, then subscribe. Pre-2019 ETF NAV and pre-reclassification HDFC history are hypothetical/predecessor proxies, not an all-Nippon or all-mutual-fund executable history. Independently compound every saved native daily row into its actual calendar month; no calendar intersection, resampling, price invention or missing-day zero fill. Period bounds are first and last observed dates, including partial March 2017 and October 2026. Monthly factor 12; geometric CAGR=wealth^(12/N)-1; sample volatility; arithmetic Sharpe at zero risk-free rate; Sortino uses full-sample mean squared negative returns, target zero; MaxDD is negative and includes initial wealth 1; Calmar=CAGR/abs(MaxDD); Best/WorstYear compound observed months, including partial years; PositiveMonths is a fraction. Undefined zero-denominator ratios use 0 for the numeric publisher contract, not infinity. Partial months count as observations, not calendar-time CAGR. Monthly close wealth only, initial wealth 1. Episodes start at first underwater observation, recover only at the previous high-water mark; duration counts underwater monthly observations, excluding recovery. Daily intramonth losses remain visible only in diagnostic source-native metrics. Fixed descriptive SMA20 rule; PRE/POST are not train/holdout samples. FULL includes January-April 2020 omitted by PRE/POST. Only baseline overnight variants and original recorded ETF comparisons are exported, not cash-arm or execution-counterfactual studies. Native daily diagnostics retain original 252-session metrics and positive-loss-magnitude MaxDD; monthly metrics do not reproduce source daily Sharpe or intramonth drawdowns. Source README and source CSV hashes bind the disclosures. No generation wall-clock timestamp is emitted so identical inputs and exporter bytes give identical artifacts. Existing MCP dynamic metrics use monthly annualization 12, which matches these observations. Their toolkit Calmar uses arithmetic annual return divided by loss; this package deliberately uses conventional geometric CAGR divided by loss, as the saved study and Factor Momentum artifact do. Dynamic Calmar therefore differs. Backend window_start is the first period_end rather than the first observed period_start. BestYear/WorstYear and native daily diagnostics are artifact-only, not dynamic endpoint fields. Publisher stores annual_returns.csv and diagnostic files only as package artifacts, not research observation tables.",
+  "signal_frequency": "daily",
+  "signal_lag": "Research same-close proxy; live previous completed close, T+2 switch.",
+  "signal_rule": "NIFTY MIDCAP 150 TR close strictly above trailing 20 observed index-session SMA; equality defensive.",
+  "source_script": "technical/sma-midcap/mf_analysis.R (saved results); mcp/scripts/export-tactical-midcap.py (export only)",
+  "strategy_id": "tactical-midcap",
+  "strategy_name": "Indian MF Tactical Midcap",
+  "switch_cost": 1e-05,
+  "switch_cost_convention": "Primary MF STT only: 0.001% (0.00001) on equity redemptions only, no exit loads. Secondary adds assumed Motilal 150 1% exit load for holdings <=15 calendar days, schedule historically unverified. NAV expenses retained; stamp duty, other exit loads, taxes and slippage omitted. Recorded ETF comparators are a separate stitched model-account path (Midcap 100 to Midcap 150 on 2019-02-08), not reconstructed signals or audited investor returns. Modeled ETF STT 0.10% plus labeled brokerage applies to eligible buy/sell turnover, excluding LIQUIDBEES; not statutory tax guidance. There are missing valuation sessions and omitted costs; the benchmark uses the recorded ETF observation dates independently, not native MF dates.",
+  "windows": {
+    "full": {
+      "end": null,
+      "start": null
+    },
+    "post": {
+      "end": null,
+      "start": "2020-05-01"
+    },
+    "pre": {
+      "end": "2019-12-31",
+      "start": null
+    }
+  }
+}

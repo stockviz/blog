@@ -1,0 +1,146 @@
+{
+  "diagnostics": "source_daily_returns.csv and source_native_metrics.csv are artifact-only; never ingest them as monthly backend observations.",
+  "exporter_sha256": "2b7e30528b61c95ff02c3b7d800edda7342bf483467fa3abaa57eea48ff3ac89",
+  "input_identity_sha256": "9dd2877fa6782c2b25900703abe9bf7b5f74d08345276d7e7dfa68301be15f69",
+  "inputs": [
+    {
+      "bytes": 33209,
+      "name": "README.md",
+      "sha256": "7e5af81f0d46b0a95b8f29735fb4c15bf1a526f7b7813734e4f7ac3cfe981cb9"
+    },
+    {
+      "bytes": 196570,
+      "name": "daily_returns.csv",
+      "sha256": "980678e1c3027532b0b38dc351f9cdf6441513ab1321caaf99da71d939f6a76a"
+    },
+    {
+      "bytes": 825,
+      "name": "metrics_full.csv",
+      "sha256": "def88bb72b609825fafe37daebf71fd1a78acbeb2d497cec571ffb7d7c09862e"
+    },
+    {
+      "bytes": 826,
+      "name": "metrics_post.csv",
+      "sha256": "d82f72ef16a68a61b5fc4afa438da1da46c12276129bdcc9071870b93abece07"
+    },
+    {
+      "bytes": 832,
+      "name": "metrics_pre.csv",
+      "sha256": "0eaa68d0d268c5ae54bea8bb220d13e551af23cfc59b1087df2ba17e1325657c"
+    },
+    {
+      "bytes": 120403,
+      "name": "mf_native_daily_returns.csv",
+      "sha256": "a9d78dcb1ccf6b2719f30f5abeac598bb3932d56f54b2e23c3fcd60cb724c589"
+    },
+    {
+      "bytes": 473,
+      "name": "mf_native_metrics_full.csv",
+      "sha256": "3612284830b9dfc59a1805a71beaf56db7318fa6c53075a09375a0b563c932a4"
+    },
+    {
+      "bytes": 471,
+      "name": "mf_native_metrics_post.csv",
+      "sha256": "90f67a61252e6da9804455370de9de201b85c9f2389a0f4bee227660df80de16"
+    },
+    {
+      "bytes": 483,
+      "name": "mf_native_metrics_pre.csv",
+      "sha256": "444293e573acf4ea675841338a1857c10eb7802f767d7848a839ce227a87ed9d"
+    },
+    {
+      "bytes": 152533,
+      "name": "mf_signals_sources.csv",
+      "sha256": "05d76ea9ae0716e357cd0e5b51725081ddecaf6e84cbe57949078ff216f2f33a"
+    },
+    {
+      "bytes": 493,
+      "name": "mf_source_coverage.csv",
+      "sha256": "d8814999c98f8292b229b29268cbc2463f00e479bdb60629f86790f4647b0b84"
+    }
+  ],
+  "rules": {
+    "aggregation": "Independently compound every saved native daily row into its actual calendar month; no calendar intersection, resampling, price invention or missing-day zero fill. Period bounds are first and last observed dates, including partial March 2017 and October 2026.",
+    "backend_gap": "Existing MCP dynamic metrics use monthly annualization 12, which matches these observations. Their toolkit Calmar uses arithmetic annual return divided by loss; this package deliberately uses conventional geometric CAGR divided by loss, as the saved study and Factor Momentum artifact do. Dynamic Calmar therefore differs. Backend window_start is the first period_end rather than the first observed period_start. BestYear/WorstYear and native daily diagnostics are artifact-only, not dynamic endpoint fields. Publisher stores annual_returns.csv and diagnostic files only as package artifacts, not research observation tables.",
+    "costs": "Primary MF STT only: 0.001% (0.00001) on equity redemptions only, no exit loads. Secondary adds assumed Motilal 150 1% exit load for holdings <=15 calendar days, schedule historically unverified. NAV expenses retained; stamp duty, other exit loads, taxes and slippage omitted. Recorded ETF comparators are a separate stitched model-account path (Midcap 100 to Midcap 150 on 2019-02-08), not reconstructed signals or audited investor returns. Modeled ETF STT 0.10% plus labeled brokerage applies to eligible buy/sell turnover, excluding LIQUIDBEES; not statutory tax guidance. There are missing valuation sessions and omitted costs; the benchmark uses the recorded ETF observation dates independently, not native MF dates.",
+    "drawdowns": "Monthly close wealth only, initial wealth 1. Episodes start at first underwater observation, recover only at the previous high-water mark; duration counts underwater monthly observations, excluding recovery. Daily intramonth losses remain visible only in diagnostic source-native metrics.",
+    "execution": "Research retains SAME-CLOSE SIGNAL PROXY: NIFTY MIDCAP 150 TR close strictly above trailing 20 observed index-session SMA selects equity; equality selects defensive. Redeem at signal-date NAV, purchase frozen destination at next eligible business-session NAV (T+1); no purchase-day resale. Pending proceeds earn zero; exact transaction NAVs mandatory, missing NAVs defer; marks may use observed prior NAVs, never future NAVs. Final close is unavailable before same-day MF cutoff: explicit cutoff/look-ahead limitation, not verified executable performance. Live model instead uses previous completed close and existing T+2 switch settlement; research is NOT live execution parity.",
+    "export_version": 1,
+    "fund_history": "Equity preferred sources: 114456 Motilal Oswal Nifty Midcap 100 ETF NAV proxy, 2017-03-14 through 2019-09-10; 147622 Motilal Oswal Nifty Midcap 150 Index Fund Direct Growth, 2019-09-11 through 2021-02-22; 148726 Nippon India Nifty Midcap 150 Index Fund Direct Growth from 2021-02-23. Defensive preferred sources: 119110 HDFC Overnight Direct Growth (formerly HDFC CM Call Plan) through 2018-12-18; 145810 Reliance/Nippon India Overnight Direct Growth from 2018-12-19. Preferred-source activation is not instantaneous holding replacement: migrations redeem, wait, then subscribe. Pre-2019 ETF NAV and pre-reclassification HDFC history are hypothetical/predecessor proxies, not an all-Nippon or all-mutual-fund executable history.",
+    "metrics": "Monthly factor 12; geometric CAGR=wealth^(12/N)-1; sample volatility; arithmetic Sharpe at zero risk-free rate; Sortino uses full-sample mean squared negative returns, target zero; MaxDD is negative and includes initial wealth 1; Calmar=CAGR/abs(MaxDD); Best/WorstYear compound observed months, including partial years; PositiveMonths is a fraction. Undefined zero-denominator ratios use 0 for the numeric publisher contract, not infinity. Partial months count as observations, not calendar-time CAGR.",
+    "primary_series": "MF SMA20 (STT only)",
+    "secondary_series": "MF SMA20 (+MO load)",
+    "selection": "Fixed descriptive SMA20 rule; PRE/POST are not train/holdout samples. FULL includes January-April 2020 omitted by PRE/POST. Only baseline overnight variants and original recorded ETF comparisons are exported, not cash-arm or execution-counterfactual studies. Native daily diagnostics retain original 252-session metrics and positive-loss-magnitude MaxDD; monthly metrics do not reproduce source daily Sharpe or intramonth drawdowns. Source README and source CSV hashes bind the disclosures. No generation wall-clock timestamp is emitted so identical inputs and exporter bytes give identical artifacts.",
+    "windows": {
+      "full": {
+        "end": null,
+        "start": null
+      },
+      "post": {
+        "end": null,
+        "start": "2020-05-01"
+      },
+      "pre": {
+        "end": "2019-12-31",
+        "start": null
+      }
+    }
+  },
+  "run_id": "tactical-midcap-9dd2877fa6782c2b25900703abe9bf7b5f74d08345276d7e7dfa68301be15f69",
+  "series": [
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2017-03-14",
+      "daily_count": 2383,
+      "monthly_count": 116,
+      "series": "MF SMA20 (STT only)",
+      "source": "mf_native_daily_returns.csv",
+      "source_column": "MF SMA20 (STT only)"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2017-03-14",
+      "daily_count": 2383,
+      "monthly_count": 116,
+      "series": "MF SMA20 (+MO load)",
+      "source": "mf_native_daily_returns.csv",
+      "source_column": "MF SMA20 (+MO load)"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2017-03-14",
+      "daily_count": 2332,
+      "monthly_count": 116,
+      "series": "Recorded ETF (brokerage 0.00%, modeled STT 0.10%)",
+      "source": "daily_returns.csv",
+      "source_column": "Brokerage 0.00%"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2017-03-14",
+      "daily_count": 2332,
+      "monthly_count": 116,
+      "series": "Recorded ETF (brokerage 0.05%, modeled STT 0.10%)",
+      "source": "daily_returns.csv",
+      "source_column": "Brokerage 0.05%"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2017-03-14",
+      "daily_count": 2332,
+      "monthly_count": 116,
+      "series": "Recorded ETF (brokerage 0.10%, modeled STT 0.10%)",
+      "source": "daily_returns.csv",
+      "source_column": "Brokerage 0.10%"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2017-03-14",
+      "daily_count": 2332,
+      "monthly_count": 116,
+      "series": "NIFTY MIDCAP 150 TR",
+      "source": "daily_returns.csv",
+      "source_column": "NIFTY MIDCAP 150 TR"
+    }
+  ]
+}
