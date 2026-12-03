@@ -1,0 +1,199 @@
+{
+  "diagnostics": "source_daily_returns.csv and source_native_metrics.csv are artifact-only, not monthly backend observations. Native MF retains 878 sessions; aligned MF comparison diagnostics retain the source 864-session calendar.",
+  "exporter_sha256": "92c0e9cf20b3ab9b9aacfdf695fd47b1cff9da57d7460e6f839cbc73d069ca98",
+  "helper_sha256": "cc047d84cc6ba69a774f8876ce0079de5f477621e37e93610f1221572a880810",
+  "input_identity_sha256": "52464caa2a3d007f49512ba28765ca9feedcb8ad328c9effa5d0e99b8ae2121b",
+  "inputs": [
+    {
+      "bytes": 8339,
+      "name": "README.md",
+      "sha256": "a89f501d97bfa0b1760a080818c0a27d305ab3d873b97876e3fb57afa83d532c"
+    },
+    {
+      "bytes": 20558,
+      "name": "analysis.R",
+      "sha256": "9d9eb8dc9c101974ff9c0fed6e1d390a869bc17016e6bfa428bb461ee3ecefc9"
+    },
+    {
+      "bytes": 1174,
+      "name": "annual_returns.csv",
+      "sha256": "3d2f12219fb4f9939f70309be9270dc9dc0d8ff388bddc36f60ab4ba0fed6dca"
+    },
+    {
+      "bytes": 23344,
+      "name": "common.R",
+      "sha256": "4252dec25eeb55270e1e0f62639841c0264e6c63ca8ce45a8fb138194273a596"
+    },
+    {
+      "bytes": 103554,
+      "name": "daily_returns.csv",
+      "sha256": "e9252cc18c934de859626912e2bf536b32db64d3700994f6b36d39647e53afb6"
+    },
+    {
+      "bytes": 1182,
+      "name": "metrics_full.csv",
+      "sha256": "6e9be19cda4e9cf2a1ce7457276d01b95858a564d28d342cf3b7e201d65983d7"
+    },
+    {
+      "bytes": 1182,
+      "name": "metrics_post.csv",
+      "sha256": "4c74de9090a92fe90a3690e67f529ecad1b8ffdafc7aa0142606fbb8528b257b"
+    },
+    {
+      "bytes": 111,
+      "name": "metrics_pre.csv",
+      "sha256": "b57e931de8edc48d279caa76b525a51ac074bfc198b5ff363336aaac9b2963ef"
+    },
+    {
+      "bytes": 40851,
+      "name": "mf_native_daily_returns.csv",
+      "sha256": "31df98ad899d4f110c4683fd66619284af52f60052480f278ee02a9ad09d6cad"
+    },
+    {
+      "bytes": 467,
+      "name": "mf_native_metrics_full.csv",
+      "sha256": "4244db65412b9de10aebb36b0f52b965527f55b144e5a4f8212e68dd5ea3194b"
+    },
+    {
+      "bytes": 467,
+      "name": "mf_native_metrics_post.csv",
+      "sha256": "e1eaaa2cb50ac4a9a8f73a69ed67994c15e3855783ce20f15bfccba822ca8f4f"
+    },
+    {
+      "bytes": 122746,
+      "name": "mf_sma50_cash_ledger.csv",
+      "sha256": "e2ec8a4dd718032e9ca8718dc181b103d76c6f1d4daaf74d4a0bf14e3a41070d"
+    },
+    {
+      "bytes": 5915,
+      "name": "mf_sma50_cash_trades.csv",
+      "sha256": "0ca9aee7360b496b0250997b08c6e979b573f95673eaa6cee776b576d7285d47"
+    },
+    {
+      "bytes": 136472,
+      "name": "mf_sma50_overnight_ledger.csv",
+      "sha256": "b9f396047c37f9f76f856265a94636bcd67a0452d2b4dd4c905f3c902cee27ad"
+    },
+    {
+      "bytes": 9627,
+      "name": "mf_sma50_overnight_trades.csv",
+      "sha256": "e527a2dc7116b25574e758659383ea40da557182c0b78e295303bb661e3ba91c"
+    },
+    {
+      "bytes": 189,
+      "name": "missing_valuation_sessions.csv",
+      "sha256": "ed1744fae3d08e5395ff31bd4a151607192c2d9e7cae707842aac787bbb5a238"
+    },
+    {
+      "bytes": 255,
+      "name": "source_coverage.csv",
+      "sha256": "072ab6ac1315061d545f95b66109b5ab7bdf21ec8ff59a0162531e0c81cc5898"
+    }
+  ],
+  "rules": {
+    "aggregation": "Compound each saved native MF calendar independently BEFORE monthly aggregation; never intersect with recorded ETF dates. ETF and benchmark use their own 864 recorded dates; MF uses 878 native dates. There are 14 index sessions without ETF valuations. No zero fill, invented prices or missing portfolio values. Partial April 2023 and October 2026 count as observations with actual observed bounds. Source comparison MF columns are ETF-calendar aligned diagnostics only, not inputs to primary monthly observations.",
+    "backend_gap": "Dynamic MCP monthly annualization 12 agrees; toolkit arithmetic-annual-return Calmar differs from artifact geometric CAGR/absolute MaxDD. Backend window_start uses first period_end, not period_start. BestYear/WorstYear, annual returns and native daily diagnostics remain artifact-only; never ingest daily diagnostics as monthly observation rows.",
+    "costs": "MF costs: STT 0.001% (0.00001) on equity sales only; no STT on purchases/overnight sales, no exit load. Expenses embedded in NAV remain embedded. No invented native costs: stamp duty, other fees, investor taxes, minimum subscriptions and fractional-unit rounding omitted. Recorded ETF scenarios model STT 0.10% plus brokerage 0%, 0.05%, 0.10% on eligible buys AND sells, excluding LIQUIDBEES; flat sensitivity assumptions, not statutory ETF tax guidance. Recorded model uses HDFCSML250 and LIQUIDBEES; not a traditional backtest and not independently audited investor returns.",
+    "drawdowns": "Monthly close wealth only, initial peak 1. Episode starts first underwater month, recovers at previous high-water mark, duration counts underwater observations excluding recovery. Daily risk remains in diagnostic artifacts.",
+    "export_version": 1,
+    "funds": "Equity 148519 Nippon India Nifty Smallcap 250 Index Fund Direct Growth; defensive 145810 Nippon India Overnight Direct Growth. Both actual funds predate the 2023 study start; no predecessor or ETF NAV proxy. Alternative MF SMA50 Cash uses zero-interest cash.",
+    "limitations": "Recorded ETF is a model-portfolio record, not a broker statement; historical intraday fills, order cutoff, funding, cash flows and changes to historical signals are not independently verified. Gaps and omitted costs can overstate returns and affect approximate risk. MF versus recorded ETF differences are not a clean measure of implementation drag. Source signals/NAVs are not re-fetched or recomputed; saved ledgers, returns, metrics and producer bytes are reconciled, not independently authenticated. Private RDS inputs/checkpoints and portfolio/account metadata are never read or serialized; saved CSV numerical equivalents are authoritative for this exporter.",
+    "live_execution": "Corrected live rule uses previous completed close, next-trading-day switch buys at T+1 NAV, NAV feed the next calendar day, and no allocation-day resale. Monday sale at Monday NAV feeds Tuesday; Tuesday buy at Tuesday NAV feeds Wednesday; units allocated Wednesday cannot sell Wednesday. A Monday standalone buy allocated Tuesday cannot sell Tuesday. Actual IST processing day differs from prior EOD economic valuation session; exact-session NAV required, no future NAV substitution. Saved research same-close proxy and purchase-date restriction differ: NOT live execution parity.",
+    "metrics": "Monthly factor 12; geometric CAGR=wealth^(12/N)-1, sample volatility, arithmetic Sharpe at zero risk-free rate, Sortino full-sample mean squared negative returns target zero, negative MaxDD includes initial wealth 1, Calmar=geometric CAGR/absolute MaxDD. Best/WorstYear compound observed months including partial years; PositiveMonths fraction. Zero-denominator ratios use 0 for numeric publisher contract. Native diagnostics instead use 252 observations/year, arithmetic Sharpe=mean(return)*252/volatility (saved PerformanceAnalytics result), positive loss-magnitude MaxDD and separate CalendarCAGR; intramonth losses differ from monthly drawdowns.",
+    "model_selector": "TacticalSmallcap",
+    "primary_series": "MF SMA50 Overnight",
+    "research_execution": "Saved research uses a same-close signal proxy: redeem at signal-date NAV and buy the frozen overnight/equity destination at next eligible business-session NAV. Pending proceeds earn zero. Cash alternative settles equity sale next business session, then may buy equity at that session NAV without another redemption delay or frozen defensive purchase. Exact transaction NAV required, missing NAV defers; marks may use most recent observed prior NAV, never future NAV. Weekday index sessions approximate dealing calendars. Both start with wealth 1 and first return zero. Research forbids purchase-date resale only, NOT live allocation-day resale. Final same-day close is unavailable before MF cutoff: order-cutoff/look-ahead limitation, not verified executable performance.",
+    "secondary_series": "MF SMA50 Cash",
+    "signal": "Fixed 50 observed-index-session SMA of NIFTY SMALLCAP 250 TR. Strict close above SMA selects equity; equality/below defensive. Descriptive fixed SMA50, not optimized; no train/independent holdout claim.",
+    "windows": {
+      "full": {
+        "end": null,
+        "start": null
+      },
+      "post": {
+        "end": null,
+        "start": "2020-05-01"
+      }
+    },
+    "windows_note": "No PRE observations through 2019-12-31: comparison starts 2023-04-11. No PRE metrics emitted or invented. POST >= 2020-05-01 and FULL contain identical available observations, not independent samples."
+  },
+  "run_id": "tactical-smallcap-52464caa2a3d007f49512ba28765ca9feedcb8ad328c9effa5d0e99b8ae2121b",
+  "series": [
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2023-04-11",
+      "daily_count": 878,
+      "monthly_count": 43,
+      "series": "MF SMA50 Overnight",
+      "source": "mf_native_daily_returns.csv",
+      "source_column": "MF SMA50 Overnight"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2023-04-11",
+      "daily_count": 878,
+      "monthly_count": 43,
+      "series": "MF SMA50 Cash",
+      "source": "mf_native_daily_returns.csv",
+      "source_column": "MF SMA50 Cash"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2023-04-11",
+      "daily_count": 864,
+      "monthly_count": 43,
+      "series": "Recorded ETF (brokerage 0.00%, modeled STT 0.10%)",
+      "source": "daily_returns.csv",
+      "source_column": "ETF brk 0.00%"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2023-04-11",
+      "daily_count": 864,
+      "monthly_count": 43,
+      "series": "Recorded ETF (brokerage 0.05%, modeled STT 0.10%)",
+      "source": "daily_returns.csv",
+      "source_column": "ETF brk 0.05%"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2023-04-11",
+      "daily_count": 864,
+      "monthly_count": 43,
+      "series": "Recorded ETF (brokerage 0.10%, modeled STT 0.10%)",
+      "source": "daily_returns.csv",
+      "source_column": "ETF brk 0.10%"
+    },
+    {
+      "coverage_end": "2026-10-23",
+      "coverage_start": "2023-04-11",
+      "daily_count": 864,
+      "monthly_count": 43,
+      "series": "NIFTY SMALLCAP 250 TR",
+      "source": "daily_returns.csv",
+      "source_column": "NIFTY SMALLCAP 250 TR"
+    }
+  ],
+  "validation": {
+    "fund_coverage": [
+      {
+        "FirstNAV": "2022-10-02",
+        "LastNAV": "2026-10-23",
+        "N": "1231",
+        "SCHEME_CODE": "145810",
+        "SCHEME_NAME": "Nippon India Overnight Fund - Direct Plan - Growth Option"
+      },
+      {
+        "FirstNAV": "2022-10-03",
+        "LastNAV": "2026-10-23",
+        "N": "994",
+        "SCHEME_CODE": "148519",
+        "SCHEME_NAME": "Nippon India Nifty Smallcap 250 Index Fund - Direct Plan - Growth Option"
+      }
+    ],
+    "missing_etf_valuation_sessions": 14,
+    "native_daily_count": 878,
+    "reconciled": "Every saved native and aligned diagnostic metric; annual comparison; native ledger returns/wealth and trades/STT; source coverage and missing-session dates.",
+    "recorded_daily_count": 864
+  }
+}

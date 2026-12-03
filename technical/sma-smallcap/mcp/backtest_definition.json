@@ -1,0 +1,33 @@
+{
+  "annualization_factor": 12,
+  "backtest_label": "Saved MF SMA50 Overnight primary / zero-interest Cash comparison; recorded ETF scenarios; not live execution parity",
+  "benchmark": "NIFTY SMALLCAP 250 TR",
+  "coverage_end": "2026-10-23",
+  "coverage_start": "2023-04-11",
+  "drawdown_episode_count": 36,
+  "execution_rule": "Saved research uses a same-close signal proxy: redeem at signal-date NAV and buy the frozen overnight/equity destination at next eligible business-session NAV. Pending proceeds earn zero. Cash alternative settles equity sale next business session, then may buy equity at that session NAV without another redemption delay or frozen defensive purchase. Exact transaction NAV required, missing NAV defers; marks may use most recent observed prior NAV, never future NAV. Weekday index sessions approximate dealing calendars. Both start with wealth 1 and first return zero. Research forbids purchase-date resale only, NOT live allocation-day resale. Final same-day close is unavailable before MF cutoff: order-cutoff/look-ahead limitation, not verified executable performance. Corrected live rule uses previous completed close, next-trading-day switch buys at T+1 NAV, NAV feed the next calendar day, and no allocation-day resale. Monday sale at Monday NAV feeds Tuesday; Tuesday buy at Tuesday NAV feeds Wednesday; units allocated Wednesday cannot sell Wednesday. A Monday standalone buy allocated Tuesday cannot sell Tuesday. Actual IST processing day differs from prior EOD economic valuation session; exact-session NAV required, no future NAV substitution. Saved research same-close proxy and purchase-date restriction differ: NOT live execution parity.",
+  "metric_count": 12,
+  "model_id": "51c3d5da-f396-42d2-808c-534c075edd23",
+  "observation_count": 258,
+  "return_frequency": "monthly",
+  "run_id": "tactical-smallcap-52464caa2a3d007f49512ba28765ca9feedcb8ad328c9effa5d0e99b8ae2121b",
+  "selection_policy": "TacticalSmallcap Equity 148519 Nippon India Nifty Smallcap 250 Index Fund Direct Growth; defensive 145810 Nippon India Overnight Direct Growth. Both actual funds predate the 2023 study start; no predecessor or ETF NAV proxy. Alternative MF SMA50 Cash uses zero-interest cash. Compound each saved native MF calendar independently BEFORE monthly aggregation; never intersect with recorded ETF dates. ETF and benchmark use their own 864 recorded dates; MF uses 878 native dates. There are 14 index sessions without ETF valuations. No zero fill, invented prices or missing portfolio values. Partial April 2023 and October 2026 count as observations with actual observed bounds. Source comparison MF columns are ETF-calendar aligned diagnostics only, not inputs to primary monthly observations. Monthly factor 12; geometric CAGR=wealth^(12/N)-1, sample volatility, arithmetic Sharpe at zero risk-free rate, Sortino full-sample mean squared negative returns target zero, negative MaxDD includes initial wealth 1, Calmar=geometric CAGR/absolute MaxDD. Best/WorstYear compound observed months including partial years; PositiveMonths fraction. Zero-denominator ratios use 0 for numeric publisher contract. Native diagnostics instead use 252 observations/year, arithmetic Sharpe=mean(return)*252/volatility (saved PerformanceAnalytics result), positive loss-magnitude MaxDD and separate CalendarCAGR; intramonth losses differ from monthly drawdowns. Monthly close wealth only, initial peak 1. Episode starts first underwater month, recovers at previous high-water mark, duration counts underwater observations excluding recovery. Daily risk remains in diagnostic artifacts. No PRE observations through 2019-12-31: comparison starts 2023-04-11. No PRE metrics emitted or invented. POST >= 2020-05-01 and FULL contain identical available observations, not independent samples. Recorded ETF is a model-portfolio record, not a broker statement; historical intraday fills, order cutoff, funding, cash flows and changes to historical signals are not independently verified. Gaps and omitted costs can overstate returns and affect approximate risk. MF versus recorded ETF differences are not a clean measure of implementation drag. Source signals/NAVs are not re-fetched or recomputed; saved ledgers, returns, metrics and producer bytes are reconciled, not independently authenticated. Private RDS inputs/checkpoints and portfolio/account metadata are never read or serialized; saved CSV numerical equivalents are authoritative for this exporter. Dynamic MCP monthly annualization 12 agrees; toolkit arithmetic-annual-return Calmar differs from artifact geometric CAGR/absolute MaxDD. Backend window_start uses first period_end, not period_start. BestYear/WorstYear, annual returns and native daily diagnostics remain artifact-only; never ingest daily diagnostics as monthly observation rows. Primary: MF SMA50 Overnight; secondary: MF SMA50 Cash",
+  "signal_frequency": "daily",
+  "signal_lag": "Saved same-close proxy; live previous completed close; next-trading-day buys/feed next calendar day; no allocation-day resale.",
+  "signal_rule": "Fixed 50 observed-index-session SMA of NIFTY SMALLCAP 250 TR. Strict close above SMA selects equity; equality/below defensive. Descriptive fixed SMA50, not optimized; no train/independent holdout claim.",
+  "source_script": "technical/sma-smallcap/analysis.R (saved results); mcp/scripts/export-tactical-smallcap.py (export only)",
+  "strategy_id": "tactical-smallcap",
+  "strategy_name": "Indian MF Tactical Smallcap",
+  "switch_cost": 1e-05,
+  "switch_cost_convention": "MF costs: STT 0.001% (0.00001) on equity sales only; no STT on purchases/overnight sales, no exit load. Expenses embedded in NAV remain embedded. No invented native costs: stamp duty, other fees, investor taxes, minimum subscriptions and fractional-unit rounding omitted. Recorded ETF scenarios model STT 0.10% plus brokerage 0%, 0.05%, 0.10% on eligible buys AND sells, excluding LIQUIDBEES; flat sensitivity assumptions, not statutory ETF tax guidance. Recorded model uses HDFCSML250 and LIQUIDBEES; not a traditional backtest and not independently audited investor returns.",
+  "windows": {
+    "full": {
+      "end": null,
+      "start": null
+    },
+    "post": {
+      "end": null,
+      "start": "2020-05-01"
+    }
+  }
+}

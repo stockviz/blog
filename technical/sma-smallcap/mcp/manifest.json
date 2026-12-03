@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "bytes": 6270,
+      "name": "backtest_definition.json",
+      "sha256": "2e3f4d56f701864b31f8c8e3b8063b2399ddb2d51758ed305efa5023a82b4e63"
+    },
+    {
+      "bytes": 4867,
+      "name": "backtest_metrics.csv",
+      "sha256": "1fa9982ef432e69909499afa662ddab6341482f658995f3e8904878e556164bb"
+    },
+    {
+      "bytes": 59103,
+      "name": "backtest_observations.csv",
+      "sha256": "5b04d037c048a85d02d43f109cad74356a9448c337b5cca9a26fcaebb4086ac1"
+    },
+    {
+      "bytes": 3615,
+      "name": "annual_returns.csv",
+      "sha256": "25d19a555c5d0a1ef9775534cd67e12f714b823975df38e6273ba52830bdea01"
+    },
+    {
+      "bytes": 7663,
+      "name": "drawdown_episodes.csv",
+      "sha256": "36682bca7b2bebbd8fa32020a4b0a0e230abbb885eec26a92404c72dcc538478"
+    },
+    {
+      "bytes": 11281,
+      "name": "research_provenance.json",
+      "sha256": "e8961890df64b772616144682664875b7403c1c60b2fa3feb438c6291499ac62"
+    },
+    {
+      "bytes": 766647,
+      "name": "source_daily_returns.csv",
+      "sha256": "9520724ea619cceb0f8e4b37464eaff0eab4750c87736c0be9a7c85d9e8693c8"
+    },
+    {
+      "bytes": 3450,
+      "name": "source_native_metrics.csv",
+      "sha256": "728301eb2e9497f86ccf445a37b49cb909895f77577a2822418c306b92497a74"
+    }
+  ],
+  "run_id": "tactical-smallcap-52464caa2a3d007f49512ba28765ca9feedcb8ad328c9effa5d0e99b8ae2121b",
+  "schema_version": "mcp-backtest-v1",
+  "source_script": "mcp/scripts/export-tactical-smallcap.py",
+  "strategy_id": "tactical-smallcap"
+}

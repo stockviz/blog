@@ -1,12 +1,13 @@
 #TZ <- "Asia/Calcutta"
 
+# Return recorded account returns after flat turnover costs; top starts at zero gross return.
 Common.GetEquityThemeReturns<-function(modelId, userId, top=NA, stt=0.0, brkg=0.0){
 	con <- odbcDriverConnect(sprintf("Driver={ODBC Driver 17 for SQL Server};Server=%s;Database=%s;Uid=%s;Pwd=%s;", dbserver, dbname, dbuser, dbpassword), case = "nochange", believeNRows = TRUE)
 
 	if(is.na(top)){
 		aTs<-sqlQuery(con, sprintf("select COALESCE(CASH_VALUE,0) + COALESCE(EQUITY_VALUE,0) + COALESCE(FUTURES_VALUE,0) CLOSE_PX, CAST(TIME_STAMP as DATE) DS from ADVISOR_PORTFOLIO_VALUE where MODEL_ID='%s' and USER_ID='%s' order by time_stamp desc", modelId, userId))
 	} else {
-		aTs<-sqlQuery(con, sprintf("select top %d COALESCE(CASH_VALUE,0) + COALESCE(EQUITY_VALUE,0) CLOSE_PX, CAST(TIME_STAMP as DATE) from ADVISOR_PORTFOLIO_VALUE where MODEL_ID='%s' and USER_ID='%s' order by time_stamp desc", top, modelId, userId))
+		aTs<-sqlQuery(con, sprintf("select top %d COALESCE(CASH_VALUE,0) + COALESCE(EQUITY_VALUE,0) + COALESCE(FUTURES_VALUE,0) CLOSE_PX, CAST(TIME_STAMP as DATE) DS from ADVISOR_PORTFOLIO_VALUE where MODEL_ID='%s' and USER_ID='%s' order by time_stamp desc", top, modelId, userId))
 	}
 	
 	aXts<-xts(aTs$CLOSE_PX, aTs$DS)
@@ -17,7 +18,7 @@ Common.GetEquityThemeReturns<-function(modelId, userId, top=NA, stt=0.0, brkg=0.
 
 	themeTrades<-sqlQuery(con, sprintf("select CAST(TIME_STAMP as DATE) TIME_STAMP, sum(ABS(QUANTITY*PRICE)), count(*) from ADVISOR_MODEL_TRADES 
 										WHERE model_id='%s' AND USER_ID='%s' 
-										AND TIME_STAMP >='%s' AND TIME_STAMP <= '%s' 
+										AND TIME_STAMP >='%s' AND TIME_STAMP < DATEADD(day, 1, CAST('%s' AS DATE)) 
 										AND symbol <> 'LIQUIDBEES'
 										group by CONVERT(date, TIME_STAMP)
 										order by TIME_STAMP", modelId, userId, startDt, endDt))
